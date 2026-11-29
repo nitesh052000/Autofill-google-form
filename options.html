@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Job Profile</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 720px;
+        margin: 32px auto;
+        padding: 0 16px;
+        color: #182230;
+      }
+      h1 {
+        margin-bottom: 4px;
+      }
+      p {
+        color: #536174;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      label {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      input,
+      textarea {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 9px;
+        margin-top: 5px;
+        border: 1px solid #aab5c4;
+        border-radius: 5px;
+        font: inherit;
+      }
+      textarea {
+        min-height: 160px;
+        resize: vertical;
+      }
+      button {
+        margin-top: 22px;
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 5px;
+        background: #1667d9;
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+      }
+      #status {
+        margin-left: 10px;
+        color: #276b2b;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      @media (max-width: 500px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>My job-application profile</h1>
+    <p>
+      Saved only in this browser. Do not add passwords, government IDs, or
+      payment information.
+    </p>
+    <form id="profile">
+      <div class="grid">
+        <label>First name<input name="firstName" /></label
+        ><label>Last name<input name="lastName" /></label
+        ><label>Preferred name<input name="preferredName" /></label
+        ><label>Email<input name="email" type="email" /></label
+        ><label>Phone<input name="phone" type="tel" /></label
+        ><label>LinkedIn URL<input name="linkedin" type="url" /></label
+        ><label>Portfolio / website<input name="website" type="url" /></label
+        ><label>Address<input name="address" /></label
+        ><label>City<input name="city" /></label
+        ><label>State / province<input name="state" /></label
+        ><label>Postal code<input name="postalCode" /></label
+        ><label>Country<input name="country" /></label
+        ><label
+          >Work authorization<input
+            name="workAuthorization"
+            placeholder="e.g. Authorized to work in India" /></label
+        ><label
+          >Sponsorship requirement<input
+            name="sponsorship"
+            placeholder="e.g. No sponsorship required" /></label
+        ><label class="wide"
+          >Experience evidence for AI drafts<textarea
+            name="experienceEvidence"
+            placeholder="Add only true, specific facts. One project/story per paragraph:&#10;Project: ...&#10;Role and technologies: ...&#10;Problem: ...&#10;Actions: ...&#10;Result/metrics: ...&#10;&#10;Production incident: ..."
+          ></textarea>
+        </label>
+      </div>
+      <button>Save profile</button><span id="status"></span>
+    </form>
+    <script src="options.js"></script>
+  </body>
+</html>

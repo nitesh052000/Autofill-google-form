@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Job Application Filler",
+  "version": "0.2.0",
+  "description": "Review and fill common job-application fields from a local profile.",
+  "permissions": ["scripting", "activeTab", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Job Application Filler"
+  },
+  "options_page": "options.html",
+  "host_permissions": ["http://127.0.0.1:8787/*"]
+}
