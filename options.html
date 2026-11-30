@@ -57,6 +57,20 @@
       .wide {
         grid-column: 1/-1;
       }
+      .resume-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 5px;
+      }
+      .resume-actions button {
+        margin: 0;
+        background: #536174;
+      }
+      #resume-name {
+        font-size: 13px;
+        font-weight: 400;
+      }
       @media (max-width: 500px) {
         .grid {
           grid-template-columns: 1fr;
@@ -92,6 +106,10 @@
           >Sponsorship requirement<input
             name="sponsorship"
             placeholder="e.g. No sponsorship required" /></label
+        ><label class="wide">Resume (PDF, DOC, or DOCX)
+          <input name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+          <span class="resume-actions"><button type="button" id="remove-resume">Remove saved resume</button><span id="resume-name">No resume saved.</span></span>
+        </label>
         ><label class="wide"
           >Experience evidence for AI drafts<textarea
             name="experienceEvidence"

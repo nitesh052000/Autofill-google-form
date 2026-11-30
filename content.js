@@ -21,12 +21,20 @@
   }
 
   function scanFields() {
-    const normalFields = [...document.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=file]):not([type=radio]):not([type=checkbox]), textarea, select")]
-      .filter(visible)
+    const normalFields = [...document.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=radio]):not([type=checkbox]), textarea, select")]
+      // Upload widgets often hide their native file input behind a visible button/drop zone.
+      .filter(element => element.type === "file" || visible(element))
       .map(element => {
         const id = `job-fill-${++sequence}`;
         element.dataset.jobFillId = id;
-        return { id, control: element.tagName === "SELECT" ? "select" : "text", label: fieldLabel(element), name: element.name || "", placeholder: element.placeholder || "" };
+        return {
+          id,
+          control: element.type === "file" ? "file" : element.tagName === "SELECT" ? "select" : "text",
+          label: fieldLabel(element),
+          name: element.name || "",
+          placeholder: element.placeholder || "",
+          accept: element.accept || ""
+        };
       });
 
     const groups = new Map();
@@ -59,7 +67,19 @@
     element.dispatchEvent(new Event("blur", { bubbles: true }));
   }
 
-  function fillFields(answers) {
+  async function setFileValue(element, file) {
+    if (!file?.data || !file.name) return false;
+    const response = await fetch(file.data);
+    const blob = await response.blob();
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([blob], file.name, { type: file.type || blob.type, lastModified: file.lastModified || Date.now() }));
+    element.files = transfer.files;
+    element.dispatchEvent(new Event("input", { bubbles: true }));
+    element.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }
+
+  async function fillFields(answers) {
     let filled = 0;
     let skipped = 0;
     for (const answer of answers) {
@@ -70,7 +90,11 @@
         continue;
       }
       const element = document.querySelector(`[data-job-fill-id="${CSS.escape(answer.id)}"]`);
-      if (!element || !visible(element) || element.disabled || element.readOnly) { skipped++; continue; }
+      if (!element || (answer.control !== "file" && !visible(element)) || element.disabled || element.readOnly) { skipped++; continue; }
+      if (answer.control === "file") {
+        try { if (await setFileValue(element, answer.file)) filled++; else skipped++; } catch { skipped++; }
+        continue;
+      }
       if (element.tagName === "SELECT") {
         const option = [...element.options].find(item => item.text.trim().toLowerCase() === answer.value.trim().toLowerCase());
         if (!option) { skipped++; continue; }
@@ -84,6 +108,9 @@
 
   chrome.runtime.onMessage.addListener((message, _sender, respond) => {
     if (message.type === "SCAN_FIELDS") respond(scanFields());
-    if (message.type === "FILL_FIELDS") respond(fillFields(message.answers || []));
+    if (message.type === "FILL_FIELDS") {
+      fillFields(message.answers || []).then(respond);
+      return true;
+    }
   });
 })();

@@ -8,7 +8,7 @@ A local-first Chrome extension that scans the current application page, proposes
 2. Open the extension's **Details** page → **Extension options**, and add your profile.
 3. Open an application page, click the extension, select **Scan current page**, review the proposed answers, then choose **Fill selected answers**.
 
-The MVP supports visible standard text inputs, textareas, exact-match dropdown values, reviewed radio-button selections, and optional AI suggestions. It does not yet handle uploads, checkboxes, custom widgets, or multi-page navigation.
+The extension supports visible standard text inputs, textareas, exact-match dropdown values, reviewed radio-button selections, profile resume uploads, and optional AI suggestions. Add a PDF, DOC, or DOCX resume (up to 5 MB) in Extension options; it remains local to the browser and is attached only when you select that upload field and choose **Fill selected answers**. It does not yet handle checkboxes, custom widgets, or multi-page navigation.
 
 ## Optional AI suggestions with Ollama (free and local)
 
@@ -20,6 +20,8 @@ Start Ollama if it is not already running, then run the local bridge:
 ollama serve
 node ai-server.js
 ```
+
+AI suggestions are printed in the terminal running `node ai-server.js`. The log contains generated answers and evidence, but not the profile evidence sent to the model.
 
 If `ollama serve` says that Ollama is already running, leave it running and start only `node ai-server.js` in another PowerShell window. To use a different downloaded model, run `$env:OLLAMA_MODEL="model-name"` before `node ai-server.js`.
 

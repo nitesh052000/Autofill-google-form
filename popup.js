@@ -51,6 +51,12 @@ function render() {
       (item.choices || []).forEach(choice => input.add(new Option(choice.value, choice.value)));
       input.value = item.value || "";
       input.onchange = () => { item.value = input.value; item.selected = Boolean(item.value); check.checked = item.selected; };
+    } else if (item.control === "file") {
+      input = document.createElement("input");
+      input.type = "text";
+      input.readOnly = true;
+      input.value = item.file ? `Profile resume: ${item.file.name}` : "No resume saved in profile";
+      input.title = item.file ? "This file will be attached when you choose Fill selected answers." : "Add a resume in Edit my profile.";
     } else {
       input = document.createElement("input");
       input.type = "text";
@@ -69,13 +75,14 @@ scanButton.onclick = async () => {
   status.textContent = "Scanning fields...";
   scanButton.disabled = true;
   try {
-    const [stored, questions] = await Promise.all([chrome.storage.local.get({ profile: DEFAULT_PROFILE }), page({ type: "SCAN_FIELDS" })]);
+    const [stored, questions] = await Promise.all([chrome.storage.local.get({ profile: DEFAULT_PROFILE, resume: null }), page({ type: "SCAN_FIELDS" })]);
     suggestions = questions.map(question => {
-      const value = question.control === "radio" ? "" : profileValue(question, { ...DEFAULT_PROFILE, ...stored.profile });
-      return { ...question, value, selected: Boolean(value) };
+      const value = question.control === "radio" || question.control === "file" ? "" : profileValue(question, { ...DEFAULT_PROFILE, ...stored.profile });
+      const file = question.control === "file" ? stored.resume : null;
+      return { ...question, value, file, selected: question.control === "file" ? Boolean(file) : Boolean(value) };
     });
     render();
-    const direct = suggestions.filter(item => item.value).length;
+    const direct = suggestions.filter(item => item.value || (item.control === "file" && item.file)).length;
     const radios = suggestions.filter(item => item.control === "radio").length;
     status.textContent = `${direct} profile matches ready.${radios ? ` ${radios} choice question(s) need review.` : ""}`;
   } catch (error) { status.textContent = error.message || "Could not scan this page."; }
@@ -84,7 +91,7 @@ scanButton.onclick = async () => {
 
 applyButton.onclick = async () => {
   try {
-    const result = await page({ type: "FILL_FIELDS", answers: suggestions.filter(item => item.selected && item.value.trim()) });
+    const result = await page({ type: "FILL_FIELDS", answers: suggestions.filter(item => item.selected && (item.control === "file" ? item.file : item.value.trim())) });
     status.textContent = `Filled ${result.filled} field(s). ${result.skipped ? `${result.skipped} skipped.` : ""}`;
   } catch (error) { status.textContent = error.message || "Could not fill fields."; }
 };

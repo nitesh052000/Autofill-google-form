@@ -91,7 +91,9 @@ async function suggest(payload) {
   const responseJson = await ollamaResponse.json();
   if (!ollamaResponse.ok) throw new Error(responseJson.error || "Ollama request failed.");
   if (!responseJson.message?.content) throw new Error("Ollama did not return usable structured output.");
-  return JSON.parse(responseJson.message.content);
+  const result = JSON.parse(responseJson.message.content);
+  console.log(`[${new Date().toISOString()}] AI output:\n${JSON.stringify(result, null, 2)}`);
+  return result;
 }
 
 http.createServer(async (request, response) => {
