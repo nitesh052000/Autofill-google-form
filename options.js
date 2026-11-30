@@ -1,4 +1,4 @@
-const DEFAULT_PROFILE = { firstName:"", lastName:"", preferredName:"", email:"", phone:"", address:"", city:"", state:"", postalCode:"", country:"", linkedin:"", website:"", workAuthorization:"", sponsorship:"", experienceEvidence:"" };
+const DEFAULT_PROFILE = { firstName:"", lastName:"", preferredName:"", email:"", phone:"", address:"", city:"", state:"", postalCode:"", country:"", linkedin:"", website:"", workAuthorization:"", sponsorship:"", experienceEvidence:"", skills:"", projects:"" };
 const form = document.querySelector("#profile");
 const status = document.querySelector("#status");
 const resumeName = document.querySelector("#resume-name");

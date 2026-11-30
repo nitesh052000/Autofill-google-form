@@ -1,4 +1,4 @@
-const DEFAULT_PROFILE = { firstName: "", lastName: "", preferredName: "", email: "", phone: "", address: "", city: "", state: "", postalCode: "", country: "", linkedin: "", website: "", workAuthorization: "", sponsorship: "", experienceEvidence: "" };
+const DEFAULT_PROFILE = { firstName: "", lastName: "", preferredName: "", email: "", phone: "", address: "", city: "", state: "", postalCode: "", country: "", linkedin: "", website: "", workAuthorization: "", sponsorship: "", experienceEvidence: "", skills: "", projects: "" };
 let suggestions = [];
 const scanButton = document.querySelector("#scan");
 const applyButton = document.querySelector("#apply");
@@ -112,7 +112,11 @@ aiButton.onclick = async () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         questions: unanswered.map(({ id, label, control, choices }) => ({ id, label, control, choices: (choices || []).map(choice => choice.value) })),
-        profile: { experienceEvidence: profile.experienceEvidence || "" }
+        profile: {
+          experienceEvidence: profile.experienceEvidence || "",
+          skills: profile.skills || "",
+          projects: profile.projects || ""
+        }
       })
     });
     const result = await response.json();

@@ -25,4 +25,4 @@ AI suggestions are printed in the terminal running `node ai-server.js`. The log 
 
 If `ollama serve` says that Ollama is already running, leave it running and start only `node ai-server.js` in another PowerShell window. To use a different downloaded model, run `$env:OLLAMA_MODEL="model-name"` before `node ai-server.js`.
 
-Reload the extension after this update, add truthful project and incident details under **Experience evidence for AI drafts**, scan a form, then click the AI button. The service sends only unanswered non-sensitive questions and that experience evidence to the local Ollama model. Every response remains editable and requires your approval before filling.
+Reload the extension after this update, add truthful skills, project details, and experience evidence in Extension options, scan a form, then click the AI button. The service sends only unanswered non-sensitive questions and those profile sections to the local Ollama model. Every response remains editable and requires your approval before filling.
