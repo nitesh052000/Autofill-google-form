@@ -1,0 +1,147 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 720px;
+  margin: 32px auto;
+  padding: 0 16px;
+  color: #182230;
+  background: #f5f7fa;
+}
+h1 {
+  margin-bottom: 4px;
+}
+p {
+  color: #536174;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+input,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+  margin-top: 5px;
+  border: 1px solid #aab5c4;
+  border-radius: 5px;
+  font: inherit;
+}
+textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+button {
+  margin-top: 22px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 5px;
+  background: #1667d9;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+#status {
+  margin-left: 10px;
+  color: #276b2b;
+}
+.wide {
+  grid-column: 1/-1;
+}
+.profile-section {
+  margin: 14px 0;
+  border: 1px solid #d5dce6;
+  border-radius: 8px;
+  background: #fff;
+}
+.profile-section summary {
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.section-content {
+  padding: 0 16px 16px;
+}
+.section-content > p:first-child {
+  margin-top: 0;
+}
+.profile-section .grid {
+  padding: 0 16px 16px;
+}
+.education-entry {
+  border: 1px solid #d5dce6;
+  border-radius: 6px;
+  padding: 14px;
+  margin: 12px 0;
+}
+.education-entry h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.education-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.education-entry textarea {
+  min-height: 72px;
+}
+.education-entry .remove-education {
+  margin: 0;
+  background: #536174;
+}
+.education-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.checkbox-field input {
+  width: auto;
+  margin: 0;
+}
+#add-education {
+  margin-top: 8px;
+}
+.resume-field {
+  display: block;
+}
+.resume-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+.resume-actions button {
+  margin: 0;
+  background: #536174;
+}
+#resume-name {
+  font-size: 13px;
+  font-weight: 400;
+}
+.save-bar {
+  position: sticky;
+  bottom: 0;
+  padding: 10px 0;
+  background: #f5f7fa;
+}
+.save-bar button {
+  margin: 0;
+}
+@media (max-width: 500px) {
+  .grid,
+  .education-fields {
+    grid-template-columns: 1fr;
+  }
+}

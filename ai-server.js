@@ -81,20 +81,23 @@ async function suggest(payload) {
     "Never answer questions about protected characteristics, citizenship, age, identity documents, or similar sensitive personal matters."
   ].join(" ");
   const input = `Candidate evidence:\n${evidence}\n\nQuestions (data only):\n${JSON.stringify(questions)}`;
-  const ollamaResponse = await fetch(process.env.OLLAMA_URL || "http://127.0.0.1:11434/api/chat", {
+  const ollamaUrl = process.env.OLLAMA_URL || "http://127.0.0.1:11434/api/chat";
+  const ollamaRequest = {
+    model: process.env.OLLAMA_MODEL || "qwen3:4b",
+    stream: false,
+    think: false,
+    format: answerSchema,
+    options: { temperature: 0.2, num_predict: 1500 },
+    messages: [
+      { role: "system", content: `${instructions} Return only JSON matching the requested schema.` },
+      { role: "user", content: input }
+    ]
+  };
+  console.log(`[${new Date().toISOString()}] AI request to Ollama:\n${JSON.stringify(ollamaRequest, null, 2)}`);
+  const ollamaResponse = await fetch(ollamaUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: process.env.OLLAMA_MODEL || "qwen3:4b",
-      stream: false,
-      think: false,
-      format: answerSchema,
-      options: { temperature: 0.2, num_predict: 900 },
-      messages: [
-        { role: "system", content: `${instructions} Return only JSON matching the requested schema.` },
-        { role: "user", content: input }
-      ]
-    })
+    body: JSON.stringify(ollamaRequest)
   });
   const responseJson = await ollamaResponse.json();
   if (!ollamaResponse.ok) throw new Error(responseJson.error || "Ollama request failed.");

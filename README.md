@@ -5,7 +5,7 @@ A local-first Chrome extension that scans the current application page, proposes
 ## Use
 
 1. Load this folder via **chrome://extensions** → Developer mode → **Load unpacked**.
-2. Open the extension's **Details** page → **Extension options**, and add your profile.
+2. Open the extension's **Details** page → **Extension options**. Add your profile in the separate collapsible sections and add any optional education entries. Education stays in the browser; its data and education questions are excluded from AI requests.
 3. Open an application page, click the extension, select **Scan current page**, review the proposed answers, then choose **Fill selected answers**.
 
 The extension supports visible standard text inputs, textareas, exact-match dropdown values, reviewed radio-button selections, profile resume uploads, and optional AI suggestions. Add a PDF, DOC, or DOCX resume (up to 5 MB) in Extension options; it remains local to the browser and is attached only when you select that upload field and choose **Fill selected answers**. It does not yet handle checkboxes, custom widgets, or multi-page navigation.
@@ -21,7 +21,7 @@ ollama serve
 node ai-server.js
 ```
 
-AI suggestions are printed in the terminal running `node ai-server.js`. The log contains generated answers and evidence, but not the profile evidence sent to the model.
+AI requests and suggestions are printed in the terminal running `node ai-server.js`. Request logs include the prompt, scanned questions, and profile evidence; keep the terminal output private and do not share it.
 
 If `ollama serve` says that Ollama is already running, leave it running and start only `node ai-server.js` in another PowerShell window. To use a different downloaded model, run `$env:OLLAMA_MODEL="model-name"` before `node ai-server.js`.
 
