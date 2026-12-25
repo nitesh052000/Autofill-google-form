@@ -59,12 +59,18 @@
   }
 
   function setTextValue(element, value) {
+    const textValue = value === null || value === undefined ? "" : String(value);
+    const monthDate = element.tagName === "INPUT" && element.type === "month"
+      ? textValue.match(/^(\d{4,}-(?:0[1-9]|1[0-2]))-\d{2}$/)
+      : null;
+    const normalizedValue = monthDate ? monthDate[1] : textValue;
     const prototype = element instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(prototype, "value")?.set;
-    setter ? setter.call(element, value) : element.value = value;
+    setter ? setter.call(element, normalizedValue) : element.value = normalizedValue;
     element.dispatchEvent(new Event("input", { bubbles: true }));
     element.dispatchEvent(new Event("change", { bubbles: true }));
     element.dispatchEvent(new Event("blur", { bubbles: true }));
+    return element.value === normalizedValue;
   }
 
   async function setFileValue(element, file) {
@@ -100,8 +106,8 @@
         if (!option) { skipped++; continue; }
         element.value = option.value;
         element.dispatchEvent(new Event("change", { bubbles: true }));
-      } else setTextValue(element, answer.value);
-      filled++;
+      } else if (setTextValue(element, answer.value)) filled++;
+      else skipped++;
     }
     return { filled, skipped };
   }

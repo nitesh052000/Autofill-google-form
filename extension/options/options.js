@@ -1,24 +1,11 @@
-const DEFAULT_PROFILE = { firstName:"", middleName:"", lastName:"", preferredName:"", email:"", phone:"", address:"", city:"", state:"", postalCode:"", country:"", linkedin:"", website:"", workAuthorization:"", sponsorship:"", education:[], experienceEvidence:"", skills:"", projects:"" };
+import { DEFAULT_PROFILE, educationFields } from "../shared/profile.js";
+
 const form = document.querySelector("#profile");
 const status = document.querySelector("#status");
 const resumeName = document.querySelector("#resume-name");
 const educationList = document.querySelector("#education-list");
 const maxResumeBytes = 5 * 1024 * 1024;
 let savedResume = null;
-const educationFields = [
-  ["institution", "School / institution"],
-  ["degree", "Degree / qualification"],
-  ["fieldOfStudy", "Field of study / major"],
-  ["startDate", "Start date", "date"],
-  ["endDate", "Graduation / expected graduation date", "date"],
-  ["currentlyStudying", "Currently studying", "checkbox"],
-  ["location", "School location"],
-  ["gpa", "GPA / grade"],
-  ["gpaScale", "GPA scale (e.g. out of 4.0)"],
-  ["honors", "Honors", "textarea"],
-  ["coursework", "Relevant coursework", "textarea"]
-];
-
 function showResume() {
   resumeName.textContent = savedResume ? `Saved: ${savedResume.name}` : "No resume saved.";
 }

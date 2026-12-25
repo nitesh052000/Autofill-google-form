@@ -10,9 +10,13 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_popup": "popup.html",
+    "default_popup": "extension/popup/popup.html",
     "default_title": "Job Application Filler"
   },
-  "options_page": "options.html",
+  "background": {
+    "service_worker": "extension/background/service-worker.js",
+    "type": "module"
+  },
+  "options_page": "extension/options/options.html",
   "host_permissions": ["http://127.0.0.1:8787/*"]
 }

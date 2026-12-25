@@ -10,19 +10,38 @@ A local-first Chrome extension that scans the current application page, proposes
 
 The extension supports visible standard text inputs, textareas, exact-match dropdown values, reviewed radio-button selections, profile resume uploads, and optional AI suggestions. Add a PDF, DOC, or DOCX resume (up to 5 MB) in Extension options; it remains local to the browser and is attached only when you select that upload field and choose **Fill selected answers**. It does not yet handle checkboxes, custom widgets, or multi-page navigation.
 
-## Optional AI suggestions with Ollama (free and local)
+## Project structure
 
-Install Ollama and download a local model. This project defaults to `qwen3:4b`, which is already downloaded on this computer. No OpenAI key or paid API is required.
+- `extension/popup/` renders scan results and collects review/approval.
+- `extension/background/` coordinates the popup, current tab, profile matching, and optional AI requests.
+- `extension/content/` scans form controls and fills only approved values.
+- `extension/options/` edits the locally stored profile.
+- `extension/shared/` contains profile and question-policy logic.
+- `server/` hosts the local HTTP bridge and Gemini provider integration.
 
-Start Ollama if it is not already running, then run the local bridge:
+## Optional AI suggestions with Gemini
 
-```powershell
-ollama serve
-node ai-server.js
+The extension sends AI requests through Gemini. Create a Gemini API key and put it in the local `.env` file in the project:
+
+```dotenv
+GEMINI_API_KEY=your-gemini-api-key
 ```
 
-AI requests and suggestions are printed in the terminal running `node ai-server.js`. Request logs include the prompt, scanned questions, and profile evidence; keep the terminal output private and do not share it.
+The `.env` file is ignored by Git. Then start the bridge:
 
-If `ollama serve` says that Ollama is already running, leave it running and start only `node ai-server.js` in another PowerShell window. To use a different downloaded model, run `$env:OLLAMA_MODEL="model-name"` before `node ai-server.js`.
+```powershell
+node server/index.js
+```
 
-Reload the extension after this update, add truthful skills, project details, and experience evidence in Extension options, scan a form, then click the AI button. The service sends only unanswered non-sensitive questions and those profile sections to the local Ollama model. Every response remains editable and requires your approval before filling.
+The default model is `gemini-3.5-flash-lite`. To use another Gemini model available to your API key, set `GEMINI_MODEL` in `.env`:
+
+```dotenv
+GEMINI_API_KEY=your-gemini-api-key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+The server logs the selected model and suggestion counts, not the prompt, profile evidence, or answers.
+
+Keep the API key only in `.env` and never add it to source control or extension settings. Reload the unpacked extension after code changes, add truthful skills, project details, and experience evidence in Extension options, scan a form, then click the AI button. The local bridge sends only unanswered non-sensitive questions and those profile sections to Gemini. The selected evidence leaves your computer and is processed by Google under the Gemini API terms. Free-tier availability, quotas, and data-use terms depend on Google's current policies. Every response remains editable and requires your approval before filling.
+
+Run the focused checks with `node --test`.
