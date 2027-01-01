@@ -3,7 +3,7 @@ import { profileValue } from "../shared/profile-matcher.js";
 import { eligibleAiQuestions, normalizeAiSuggestions } from "../shared/question-policy.js";
 
 const CONTENT_SCRIPT = "extension/content/content.js";
-const AI_SUGGEST_URL = "http://127.0.0.1:8787/suggest";
+const AI_SUGGEST_URL = "https://autofill-google-form-beta.vercel.app/api/suggest";
 
 async function activeTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
