@@ -40,8 +40,14 @@ GEMINI_API_KEY=your-gemini-api-key
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-The local server logs the sanitized questions sent to Gemini and the returned answer text for troubleshooting. It does not log profile evidence or the API key.
+The bridge does not log question text, answers, profile evidence, or the API key.
 
 Keep the API key only in `.env` and never add it to source control or extension settings. Reload the unpacked extension after code changes, add truthful skills, project details, and experience evidence in Extension options, scan a form, then click the AI button. The local bridge sends only unanswered non-sensitive questions and those profile sections to Gemini. The selected evidence leaves your computer and is processed by Google under the Gemini API terms. Free-tier availability, quotas, and data-use terms depend on Google's current policies. Every response remains editable and requires your approval before filling.
+
+### Hosting the Gemini bridge on Vercel
+
+`api/suggest.js` is the Vercel serverless endpoint (`POST /api/suggest`). Deploy this project with the project root as the Vercel root directory, then set `GEMINI_API_KEY` and optionally `GEMINI_MODEL` in the Vercel project's environment variables. Set `EXTENSION_ORIGIN` to the exact extension origin, such as `chrome-extension://<your-extension-id>`, so the deployed endpoint only returns CORS permission to your extension.
+
+After deployment, update `AI_SUGGEST_URL` in `extension/background/service-worker.js` to your Vercel endpoint and replace the localhost host permission in `manifest.json` with the exact Vercel hostname. Reload the extension after changing its manifest. The endpoint is publicly reachable; CORS is not authentication, so add rate limiting or other abuse controls before sharing the extension. Form questions and selected profile evidence are sent to your Vercel function and Gemini when requesting suggestions.
 
 Run the focused checks with `node --test`.
