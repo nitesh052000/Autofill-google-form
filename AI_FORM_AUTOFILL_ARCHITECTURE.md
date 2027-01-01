@@ -54,7 +54,7 @@ flowchart LR
 - Profile and resume data remain in `chrome.storage.local`; resumes and education are not sent to Gemini.
 - AI payloads contain only unanswered eligible question labels/choices and the skills, projects, and experience evidence needed for drafts.
 - The Gemini key is read from root `.env` by the local bridge. It is not embedded in the extension or sent to the popup.
-- The server logs model and suggestion counts, not candidate prompts, evidence, or generated answers.
+- The server logs sanitized question labels/choices and returned answer text for troubleshooting; it does not log profile evidence or the API key.
 
 ## Operational and privacy constraints
 

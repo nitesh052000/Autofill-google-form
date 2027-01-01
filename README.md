@@ -40,7 +40,7 @@ GEMINI_API_KEY=your-gemini-api-key
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-The server logs the selected model and suggestion counts, not the prompt, profile evidence, or answers.
+The local server logs the sanitized questions sent to Gemini and the returned answer text for troubleshooting. It does not log profile evidence or the API key.
 
 Keep the API key only in `.env` and never add it to source control or extension settings. Reload the unpacked extension after code changes, add truthful skills, project details, and experience evidence in Extension options, scan a form, then click the AI button. The local bridge sends only unanswered non-sensitive questions and those profile sections to Gemini. The selected evidence leaves your computer and is processed by Google under the Gemini API terms. Free-tier availability, quotas, and data-use terms depend on Google's current policies. Every response remains editable and requires your approval before filling.
 

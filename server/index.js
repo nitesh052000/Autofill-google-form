@@ -109,7 +109,7 @@ async function suggest(payload) {
   const { apiKey, model } = getGeminiConfig();
   const userContent = buildUserContent(payload, questions);
   console.log(
-    `[${new Date().toISOString()}] Gemini request (${model}, ${questions.length} question(s)).`,
+    `[${new Date().toISOString()}] Questions sent to Gemini (${model}): ${JSON.stringify(questions)}`,
   );
   const result = await generateContent({
     apiKey,
@@ -118,7 +118,13 @@ async function suggest(payload) {
     userContent,
   });
   console.log(
-    `[${new Date().toISOString()}] Gemini returned ${result.suggestions.length} suggestion(s).`,
+    `[${new Date().toISOString()}] Answers returned by Gemini: ${JSON.stringify(
+      result.suggestions.map(({ id, status, answer }) => ({
+        id,
+        status,
+        answer,
+      })),
+    )}`,
   );
   return result;
 }
